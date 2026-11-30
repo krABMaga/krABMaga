@@ -55,7 +55,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Setup MPI
-        uses: mpi4py/setup-mpi@3417e34f1394a16723d7913c236642c24e95fd5a # v1.4.4
+        uses: mpi4py/setup-mpi@231cbb22b6143150c89040e33af4e08f12ee5481 # v1.4.5
         with:
           mpi: ${{ matrix.mpi }}
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
@@ -131,7 +131,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Setup MPI
-        uses: mpi4py/setup-mpi@3417e34f1394a16723d7913c236642c24e95fd5a # v1.4.4
+        uses: mpi4py/setup-mpi@231cbb22b6143150c89040e33af4e08f12ee5481 # v1.4.5
         with:
           mpi: ${{ matrix.mpi }}
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
