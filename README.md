@@ -75,6 +75,10 @@ The visualization framework requires certain dependencies to run the simulation 
 - :apple: MacOS: No dependencies needed.
 - :penguin: Linux: A few dependencies are needed. Check [here](https://github.com/bevyengine/bevy/blob/main/docs/linux_dependencies.md) for a list based on your distribution.
 
+### Docker
+You can build and run the examples in Docker containers, without installing Rust and the dependencies above.
+The [Dockerfile](Dockerfile) in the root of this repository builds the krABMaga core image, and the examples are built on top of it. See [docs/docker.md](docs/docker.md).
+
 ---
 
 ### How to write your first model
