@@ -83,7 +83,7 @@
 //!
 //!
 //!/* Clearfix (clear floats) */
-//!.row::after {  
+//!.row::after {
 //!  content: "";
 //!  clear: both;
 //!  display: table;
@@ -141,7 +141,7 @@
 //!Each krABMaga model needs structs that implements our *Traits*, one for *State* and the other for *Agent*. In the *State* struct you have to put *Agent* field(s), because it represents the ecosystem of a simulation. More details for each krABMaga component are in the [Architecture](#architecture) section.
 //!
 //!The simplest part is `main.rs`, because is similar for each example.
-//!You can define two *main* functions using **cfg** directive, that can remove code based on which features are (not) enabled.  
+//!You can define two *main* functions using **cfg** directive, that can remove code based on which features are (not) enabled.
 //!Without visualization, you have only to use *simulate!* to run simulation, passing a state, step number and how may time repeat your simulation.
 //!With visualization, you have to set graphical settings (like dimension or background) and call *start* method.
 //!```rust
@@ -152,7 +152,7 @@
 //!  let state = Flocker::new(dim, num_agents);
 //!  let step = 10;
 //!  let reps = 1;
-//!  let num_agents = 100;  
+//!  let num_agents = 100;
 //!  let _ = simulate!(state, step, reps);
 //!}
 //!
@@ -180,7 +180,7 @@
 //!    word-wrap: break-word;
 //!    table-layout: auto;
 //!    width: 100%;
-//!    
+//!
 //!  }
 //!</style>
 //!
@@ -290,7 +290,7 @@
 //!The schedule structure exposed by the krABMaga framework provides two methods to do so:
 //!- `schedule_once` to insert an agent in the schedule for a specific simulation step. The scheduling time and the
 //!  priority are given as parameters. The priority is used to sort all agents within the same simulation time.
-//!  
+//!
 //!- `schedule_repeating` which acts like schedule once, with the difference that the agent will be scheduled for all
 //!  subsequent simulation steps.
 //!
@@ -312,14 +312,14 @@
 //!
 //!- `Field2D`, a sparse matrix structure modelling agent interactions on a
 //!  2D real space with coordinates represented by 2D f64 tuples (`Real2D`).
-//!  
+//!
 //!- `Grid2D`, a discrete field representing agents locations as 2D i64 tuples (`Int2D`). This structure keeps two copies of a DBDashMap in sync,
 //!  one the inverse of the other, to allow constant time access both by key (agent) and by value (position). There are two kind of Grid based on density, `SparseGrid2D` and `DenseGrid2D`.
-//!  
+//!
 //!- `NumberGrid2D`, a simpler version of the `Grid2D` to use with simpler values. This is useful to represent simulation spaces
 //!  covered by a simple entity that can be represented with a non-agent structure. This data structure can be used with any
 //!  structure that can be cloned, most notably simple primitive values such as f64s. As the previous grid, there are two implementations: `SparseNumberGrid2D` and `DenseNumberGrid2D`.
-//!  
+//!
 //!- `Network` and `HNetwork` to connect any kind of nodes using `Edge`/`HEdge`. With `Network` you can define both directed and undirected graphs and connect a couple of nodes with an edge with label and/or weight. `HNetwork` is a generalization of a `Network` to represent hypergraph. In this case, `HEdge` is an `HashSet` of nodes.
 //!  With this fields you can reproduce any kind of graph or network, such as for our example [`Virus on a Network`](/virusnetwork).
 //!
@@ -796,12 +796,14 @@ macro_rules! simulate {
                 Err(_) => panic!("Unable to get current pid"),
             };
 
-            thread::spawn(move ||
+            thread::spawn(move || {
+
+                let mut sys = System::new_all();
 
                 loop {
                 // System info - Monitoring CPU and Memory used
 
-                let mut sys = System::new_all();
+                std::thread::sleep(MINIMUM_CPU_UPDATE_INTERVAL);
                 sys.refresh_all();
 
                 match sys.process(pid_main) {
@@ -839,6 +841,7 @@ macro_rules! simulate {
                     }
                     Err(TryRecvError::Empty) => {}
                 }
+            }
             });
 
 
@@ -1248,7 +1251,7 @@ macro_rules! description {
 /// );
 ///
 /// ```
-///  
+///
 #[macro_export]
 macro_rules! plot {
     ($name:expr, $serie:expr, $x:expr, $y:expr $(, csv: $save_csv:expr)?) => {{
@@ -1302,11 +1305,11 @@ macro_rules! plot {
 /// # Arguments
 ///
 /// * `name`- name of the plot.
-///  
+///
 /// * `x_label` - label for the x axis.
-///  
+///
 /// * `y_label` - label for the y axis.
-///  
+///
 /// * `to_be_stored` - if true, the plot will be saved in the output folder. By default is false.
 ///
 /// # Example
@@ -1461,9 +1464,9 @@ macro_rules! log {
 /// * `s` - instance of state of simulation
 ///
 /// * `step` - number of steps to be simulated
-///  
+///
 /// * `reps` - number of repetitions
-///  
+///
 /// * `info` - type of info you want to display during and after simulation. See `Info` enum for more information.
 ///
 /// # Example
